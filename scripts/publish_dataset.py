@@ -43,7 +43,7 @@ pretty_name: Hinglish MASSIVE (paired)
 # Hinglish MASSIVE, paired
 
 {n_test} test + {n_dev} dev voice-assistant requests from Amazon's MASSIVE, each in **three forms with the
-same labels**: the original Devanagari Hindi, the original English, and a romanized, code-mixed
+same intent and slot types**: the original Devanagari Hindi, the original English, and a romanized, code-mixed
 **Hinglish** rewrite ("kal subah 7 baje ka alarm laga do"). Made for measuring how much accuracy a Hindi
 model loses when the same request arrives as Hinglish. Project and results:
 https://github.com/vaibhav-4-ai/codemix-nlu

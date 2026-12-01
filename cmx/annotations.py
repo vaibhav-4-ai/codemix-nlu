@@ -3,8 +3,8 @@
 Drafts live in data/annotation/drafts/*.tsv, one per line:  id <TAB> hinglish with [slot : value]
     5902	check karo kya [time : subah 6 baje] ka alarm laga hai
 
-Rule: the Hinglish must keep exactly the same slot TYPES as the Hindi original (same labels,
-only the writing changes). Rows that break the rule are listed and the build stops.
+Rule: the Hinglish must keep exactly the same slot TYPES as the Hindi original. Rows that break
+the rule are listed and the build stops. (59 test pairs differ in content: see read_pair_marks.)
 """
 
 import json

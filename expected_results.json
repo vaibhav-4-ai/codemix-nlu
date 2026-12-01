@@ -1,0 +1,429 @@
+{
+ "evaluate": [
+  {
+   "name": "plain, Devanagari intent",
+   "value": 0.82,
+   "tolerance": 0.0006,
+   "path": [
+    "models",
+    "plain hing-mbert",
+    "devanagari_paired_test",
+    "intent"
+   ]
+  },
+  {
+   "name": "plain, Hinglish intent",
+   "value": 0.483,
+   "tolerance": 0.0006,
+   "path": [
+    "models",
+    "plain hing-mbert",
+    "hinglish_paired_test",
+    "intent"
+   ]
+  },
+  {
+   "name": "fixed, Devanagari intent",
+   "value": 0.854,
+   "tolerance": 0.0006,
+   "path": [
+    "models",
+    "fixed hing-mbert",
+    "devanagari_paired_test",
+    "intent"
+   ]
+  },
+  {
+   "name": "fixed, Hinglish intent",
+   "value": 0.858,
+   "tolerance": 0.0006,
+   "path": [
+    "models",
+    "fixed hing-mbert",
+    "hinglish_paired_test",
+    "intent"
+   ]
+  },
+  {
+   "name": "romanized, Hinglish intent",
+   "value": 0.733,
+   "tolerance": 0.0006,
+   "path": [
+    "models",
+    "romanized hing-mbert",
+    "hinglish_paired_test",
+    "intent"
+   ]
+  },
+  {
+   "name": "english, Hinglish intent",
+   "value": 0.814,
+   "tolerance": 0.0006,
+   "path": [
+    "models",
+    "english hing-mbert",
+    "hinglish_paired_test",
+    "intent"
+   ]
+  },
+  {
+   "name": "plain, Hinglish slot F1",
+   "value": 0.431,
+   "tolerance": 0.0006,
+   "path": [
+    "models",
+    "plain hing-mbert",
+    "hinglish_paired_test",
+    "slot_f1"
+   ]
+  },
+  {
+   "name": "fixed, Hinglish slot F1",
+   "value": 0.688,
+   "tolerance": 0.0006,
+   "path": [
+    "models",
+    "fixed hing-mbert",
+    "hinglish_paired_test",
+    "slot_f1"
+   ]
+  },
+  {
+   "name": "plain drop",
+   "value": 0.337,
+   "tolerance": 0.0006,
+   "path": [
+    "differences",
+    "Drop for plain hing-mbert: Devanagari minus Hinglish",
+    "intent"
+   ]
+  },
+  {
+   "name": "fixed drop",
+   "value": -0.004,
+   "tolerance": 0.0006,
+   "path": [
+    "differences",
+    "Drop for fixed hing-mbert: Devanagari minus Hinglish",
+    "intent"
+   ]
+  },
+  {
+   "name": "plain, no-English band",
+   "value": 0.377,
+   "tolerance": 0.0006,
+   "path": [
+    "bands",
+    "plain hing-mbert|none",
+    "hinglish"
+   ]
+  },
+  {
+   "name": "fixed, no-English band",
+   "value": 0.722,
+   "tolerance": 0.0006,
+   "path": [
+    "bands",
+    "fixed hing-mbert|none",
+    "hinglish"
+   ]
+  },
+  {
+   "name": "fixed, no-English band gap",
+   "value": 0.105,
+   "tolerance": 0.0006,
+   "path": [
+    "bands",
+    "fixed hing-mbert|none",
+    "drop"
+   ]
+  },
+  {
+   "name": "plain drop, same-content pairs only",
+   "value": 0.341,
+   "tolerance": 0.0006,
+   "path": [
+    "pair_check",
+    "plain hing-mbert|same content only",
+    "intent"
+   ]
+  }
+ ],
+ "calibrate": [
+  {
+   "name": "fixed, Hinglish ECE before",
+   "value": 0.076,
+   "tolerance": 0.0006,
+   "path": [
+    "fixed hing-mbert",
+    "groups",
+    "Hinglish paired",
+    "ece_before"
+   ]
+  },
+  {
+   "name": "fixed, Hinglish ECE after",
+   "value": 0.017,
+   "tolerance": 0.0006,
+   "path": [
+    "fixed hing-mbert",
+    "groups",
+    "Hinglish paired",
+    "ece_mixed_t"
+   ]
+  },
+  {
+   "name": "fixed, no-English ECE after",
+   "value": 0.076,
+   "tolerance": 0.0006,
+   "path": [
+    "fixed hing-mbert",
+    "groups",
+    "Hinglish, none mixing",
+    "ece_mixed_t"
+   ]
+  },
+  {
+   "name": "fixed, share answered",
+   "value": 0.898,
+   "tolerance": 0.0006,
+   "path": [
+    "fixed hing-mbert",
+    "groups",
+    "Hinglish paired",
+    "answered_share"
+   ]
+  },
+  {
+   "name": "fixed, answered right",
+   "value": 0.909,
+   "tolerance": 0.0006,
+   "path": [
+    "fixed hing-mbert",
+    "groups",
+    "Hinglish paired",
+    "answered_accuracy"
+   ]
+  },
+  {
+   "name": "plain, answered right",
+   "value": 0.778,
+   "tolerance": 0.0006,
+   "path": [
+    "plain hing-mbert",
+    "groups",
+    "Hinglish paired",
+    "answered_accuracy"
+   ]
+  }
+ ],
+ "baselines": [
+  {
+   "name": "TF-IDF plain, Hinglish",
+   "value": 0.121,
+   "tolerance": 0.01,
+   "path": [
+    "tfidf_logreg plain",
+    "hinglish_paired_test",
+    "accuracy"
+   ]
+  },
+  {
+   "name": "TF-IDF fixed, Hinglish",
+   "value": 0.696,
+   "tolerance": 0.01,
+   "path": [
+    "tfidf_logreg fixed",
+    "hinglish_paired_test",
+    "accuracy"
+   ]
+  },
+  {
+   "name": "TF-IDF fixed, Devanagari",
+   "value": 0.732,
+   "tolerance": 0.01,
+   "path": [
+    "tfidf_logreg fixed",
+    "devanagari_paired_test",
+    "accuracy"
+   ]
+  },
+  {
+   "name": "CRF plain, Hinglish slot F1",
+   "value": 0.148,
+   "tolerance": 0.01,
+   "path": [
+    "crf plain",
+    "hinglish_paired_test",
+    "slot_f1"
+   ]
+  },
+  {
+   "name": "CRF fixed, Hinglish slot F1",
+   "value": 0.488,
+   "tolerance": 0.01,
+   "path": [
+    "crf fixed",
+    "hinglish_paired_test",
+    "slot_f1"
+   ]
+  },
+  {
+   "name": "CRF fixed, Devanagari slot F1",
+   "value": 0.683,
+   "tolerance": 0.01,
+   "path": [
+    "crf fixed",
+    "devanagari_paired_test",
+    "slot_f1"
+   ]
+  },
+  {
+   "name": "leaky CV",
+   "value": 0.748,
+   "tolerance": 0.005,
+   "path": [
+    "nested_cv",
+    "leaky_best_cv"
+   ]
+  },
+  {
+   "name": "nested CV",
+   "value": 0.747,
+   "tolerance": 0.005,
+   "path": [
+    "nested_cv",
+    "nested"
+   ]
+  }
+ ],
+ "export": [
+  {
+   "name": "int8 size (MB)",
+   "value": 178.2,
+   "tolerance": 1.0,
+   "path": [
+    "size_mb",
+    "onnx_int8"
+   ]
+  },
+  {
+   "name": "full model, Hinglish intent",
+   "value": 0.862,
+   "tolerance": 0.002,
+   "path": [
+    "sets",
+    "hinglish_paired_test",
+    "full_intent"
+   ]
+  },
+  {
+   "name": "int8, Hinglish intent",
+   "value": 0.832,
+   "tolerance": 0.01,
+   "path": [
+    "sets",
+    "hinglish_paired_test",
+    "int8_intent"
+   ]
+  },
+  {
+   "name": "int8, Devanagari intent",
+   "value": 0.827,
+   "tolerance": 0.01,
+   "path": [
+    "sets",
+    "devanagari_paired_test",
+    "int8_intent"
+   ]
+  },
+  {
+   "name": "int8, Hinglish slot F1",
+   "value": 0.682,
+   "tolerance": 0.01,
+   "path": [
+    "sets",
+    "hinglish_paired_test",
+    "int8_slot_f1"
+   ]
+  },
+  {
+   "name": "PR-AUC rare slots, Hindi test",
+   "value": 0.476,
+   "tolerance": 0.005,
+   "path": [
+    "slot_pr_auc",
+    "test",
+    "rare_mean_pr_auc"
+   ]
+  },
+  {
+   "name": "PR-AUC common slots, Hindi test",
+   "value": 0.778,
+   "tolerance": 0.005,
+   "path": [
+    "slot_pr_auc",
+    "test",
+    "common_mean_pr_auc"
+   ]
+  }
+ ],
+ "transfer": [
+  {
+   "name": "int8, Hinglish-TOP English",
+   "value": 0.891,
+   "tolerance": 0.005,
+   "path": [
+    "scores",
+    "main model (fixed, hing-mbert), int8",
+    "english"
+   ]
+  },
+  {
+   "name": "int8, Hinglish-TOP Hinglish",
+   "value": 0.853,
+   "tolerance": 0.005,
+   "path": [
+    "scores",
+    "main model (fixed, hing-mbert), int8",
+    "hinglish"
+   ]
+  },
+  {
+   "name": "TF-IDF plain, Hinglish",
+   "value": 0.087,
+   "tolerance": 0.01,
+   "path": [
+    "scores",
+    "TF-IDF + logistic regression, plain",
+    "hinglish"
+   ]
+  },
+  {
+   "name": "TF-IDF fixed, Hinglish",
+   "value": 0.701,
+   "tolerance": 0.01,
+   "path": [
+    "scores",
+    "TF-IDF + logistic regression, fixed",
+    "hinglish"
+   ]
+  },
+  {
+   "name": "ceiling, same intents",
+   "value": 0.854,
+   "tolerance": 0.016,
+   "path": [
+    "ceiling"
+   ]
+  },
+  {
+   "name": "sentences kept",
+   "value": 4262,
+   "tolerance": 0,
+   "path": [
+    "kept"
+   ]
+  }
+ ]
+}

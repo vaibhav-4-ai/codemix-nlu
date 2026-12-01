@@ -195,7 +195,7 @@ fixed model, 1.45.)
 |---|---|---|
 | TF-IDF char n-grams + logistic regression, plain (intent) | 73.2 | 12.1 |
 | TF-IDF + logistic regression, fixed (intent) | 73.2 | 69.6 |
-| LightGBM on SVD(TF-IDF) + 6 code-mixing features, fixed (intent) | 57.3 | 48.6 |
+| LightGBM on SVD(TF-IDF) + 6 code-mixing features, fixed (intent) | being re-measured | being re-measured |
 | CRF, plain (slot F1) | 68.1 | 14.8 |
 | CRF, fixed (slot F1) | 68.3 | 48.8 |
 
@@ -203,6 +203,10 @@ The fine-tuned model beats the best simple model by 16 points on Hinglish intent
 matches it on **Devanagari** slots. **Nested cross-validation check:** picking the best of 4 settings and reporting
 that same CV score gave 74.8%; the honest nested estimate gave 74.7%. The gap is tiny here (one parameter, up to 50
 sentences per intent), and the BERT pipeline avoids the problem the same way: Optuna only sees the dev sets.
+
+**LightGBM was unstable.** On the same commit one CI run learned (98% on its own training data) and another
+collapsed (5%, guessing one intent). It now has two brakes (`reg_lambda`, `max_delta_step`), must learn with 3
+different seeds, and a collapse stops the run. The TF-IDF rows can move by about 0.3 between CPU types.
 
 ### 6. Transfer: Google's human-written Hinglish-TOP
 
@@ -335,7 +339,12 @@ section 9; computed in CI).
   there.
 - **Change from the original plan:** HingBERT (`l3cube-pune/hing-bert`) has only 70 Devanagari tokens in its
   vocabulary and can't read the Devanagari training data, so hing-mbert is used.
+- On the live page the left model is also a simpler kind (TF-IDF), not only trained on less data, so the page shows
+  the difference but doesn't measure it. The tables above compare the same model.
 - **Planned but not done:**
+  - Validation **loss** per epoch: the curves have training loss and dev accuracy / slot F1.
+  - An untrained-model floor on Hinglish-TOP (the floor there is "always the most common intent").
+  - Distillation into a smaller model: int8 alone was enough to fit 512 MB.
   - Human annotation of the Hinglish with a second annotator and an agreement score (Cohen's κ).
   - A slice of real users' Hinglish requests from public sources, with a consent note.
   - The reverse transfer direction (train on Hinglish-TOP, test on this set).
@@ -383,8 +392,8 @@ Understanding of Code-mixed Language Semantics using Hierarchical Transformer*),
 dialogue systems*), and Krishnan et al., 2021 (multilingual code-switching augmentation for zero-shot
 cross-lingual intent and slot prediction).
 
-As far as I found, none of these measures **the same sentences with identical labels in Devanagari and in
-Hinglish**, sliced by how mixed they are, with calibration.
+As far as I found, none of these measures **the same requests with the same intents and slot types in Devanagari
+and in Hinglish**, sliced by how mixed they are, with calibration.
 
 ## Use it
 
@@ -401,7 +410,7 @@ code_mixing("kal subah 7 baje alarm set kar do")
 #  'oov': 0.0, 'band': 'medium'}
 ```
 
-**Benchmark your own model** on the 560 paired requests (Devanagari vs Hinglish, same labels):
+**Benchmark your own model** on the 560 paired requests (Devanagari vs Hinglish, same intents and slot types):
 ```bash
 codemix-nlu benchmark-inputs inputs.jsonl     # the 1,120 sentences to predict: {"id", "form", "words"}
 # ... your model writes predictions.jsonl:     {"id", "form", "intent", "tags" (optional)}
@@ -417,6 +426,7 @@ ka alarm laga do"`. CI runs all of these on every push, the way a stranger would
 ```bash
 pip install -e ".[dev,baselines]"
 bash scripts/reproduce.sh       # everything that runs on a CPU, from the saved predictions (~30 min)
+                                # and compares it with expected_results.json
 ```
 
 The GPU part (tuning + 18 training runs, ~6 h on a Kaggle T4) is one script: in a Kaggle notebook with a
@@ -442,6 +452,9 @@ finishes and skips finished runs if restarted.
 | live demo | Render free plan: 512 MB, 0.1 CPU, no VNNI instructions |
 | data | MASSIVE 1.1 tarball and the Hinglish-TOP test file, both pinned by SHA-256 checksum |
 | ranges | paired bootstrap, 2,000 draws, fixed seed 13 |
+
+How this would run on AWS, with a cost estimate (a design, not a deployment):
+[CLOUD_DESIGN.md](https://github.com/vaibhav-4-ai/codemix-nlu/blob/main/CLOUD_DESIGN.md).
 
 ## License
 

@@ -25,6 +25,10 @@ jobs:
         run: python -m cmx evaluate
       - name: Calibration - is the confidence honest, per CMI band?
         run: python -m cmx calibrate
+      - name: Do the numbers match the README? (stops before any upload if not)
+        run: |
+          scripts/show_error.sh python scripts/check_expected.py evaluate
+          scripts/show_error.sh python scripts/check_expected.py calibrate
       - name: Put the charts on Hugging Face (only with the HF_TOKEN secret, only on main)
         if: github.ref == 'refs/heads/main' && env.HF_TOKEN != ''
         run: python scripts/publish_charts.py
@@ -44,7 +48,9 @@ jobs:
       - name: Data analysis + code-mixing features
         run: python -m cmx eda
       - name: Classical baselines + nested cross-validation
-        run: python -m cmx baselines
+        run: scripts/show_error.sh python -m cmx baselines
+      - name: Do the numbers match the README? (stops before any upload if not)
+        run: scripts/show_error.sh python scripts/check_expected.py baselines
       - name: Put the charts on Hugging Face (only with the HF_TOKEN secret, only on main)
         if: github.ref == 'refs/heads/main' && env.HF_TOKEN != ''
         run: python scripts/publish_charts.py
@@ -77,6 +83,10 @@ jobs:
           python -m cmx predict-file artifacts/inputs.jsonl artifacts/predictions.jsonl
           python -m cmx benchmark artifacts/predictions.jsonl
           python -m cmx cmi "kal subah 7 baje alarm set kar do"
+      - name: Do the numbers match the README? (stops before any upload if not)
+        run: |
+          scripts/show_error.sh python scripts/check_expected.py export
+          scripts/show_error.sh python scripts/check_expected.py transfer
       - name: Put the int8 model + reports on Hugging Face (only with the HF_TOKEN secret, only on main)
         if: github.ref == 'refs/heads/main' && env.HF_TOKEN != ''
         run: python scripts/publish_model.py

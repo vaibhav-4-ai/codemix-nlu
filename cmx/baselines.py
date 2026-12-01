@@ -15,6 +15,7 @@ Writes artifacts/baselines/report.md and results.json.
 
 import json
 import os
+import platform
 import random
 import time
 from pathlib import Path
@@ -37,6 +38,8 @@ OUT = Path("artifacts") / "baselines"
 SCORED = ["test", "devanagari_paired_test", "hinglish_paired_test"]
 BASELINE_RECIPES = ["plain", "fixed"]
 SEED = 13
+LIGHTGBM_SEEDS = [13, 42, 1337]  # the table uses the first; all three must learn
+MIN_TRAIN_ACCURACY = 0.5  # below this on its own training data, LightGBM has collapsed
 
 
 def notice(title, message):
@@ -81,41 +84,82 @@ def feature_matrix(vectorizer, svd, texts, examples, lists):
 
     Trees split on one column at a time, so 3,000 mostly-empty columns suit them badly.
     SVD squeezes them into 200 dense columns that each mix many pieces.
+    Rounded to 6 decimals, so tiny differences between CPUs don't change the trees.
     """
     summary = svd.transform(vectorizer.transform(texts))
     rows = []
     for k, example in enumerate(examples):
         values = sentence_features(example["words"], lists)
-        row = list(summary[k])
+        row = []
+        for number in summary[k]:
+            row.append(round(float(number), 6))
         for name in FEATURE_NAMES:
             row.append(values[name])
         rows.append(row)
     return rows
 
 
-def lightgbm_intent(train, sets, lists):
-    texts, intents = texts_and_intents(train)
-    vectorizer = TfidfVectorizer(
-        analyzer="char_wb", ngram_range=(2, 4), min_df=2, sublinear_tf=True, max_features=20000
-    )
-    svd = TruncatedSVD(n_components=200, random_state=SEED)
-    svd.fit(vectorizer.fit_transform(texts))
-    model = lightgbm.LGBMClassifier(
+def new_lightgbm(seed):
+    """LightGBM with two brakes: without them it collapsed on some CI machines and guessed one intent.
+
+    reg_lambda and max_delta_step stop a leaf with very little evidence (a rare intent) from
+    making a huge correction, which can blow the whole model up.
+    """
+    return lightgbm.LGBMClassifier(
         n_estimators=200,
         learning_rate=0.05,
         num_leaves=15,
         min_child_samples=10,
         colsample_bytree=0.5,
-        random_state=SEED,
+        reg_lambda=1.0,
+        max_delta_step=1.0,
+        deterministic=True,
+        force_col_wise=True,
+        random_state=seed,
         verbose=-1,
     )
+
+
+def cpu_name():
+    """Which CPU this ran on (Linux): some numbers differ a little between CPU types."""
+    path = Path("/proc/cpuinfo")
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    return platform.machine()
+
+
+def lightgbm_intent(train, sets, lists):
+    texts, intents = texts_and_intents(train)
+    # No max_features here: which of the tied letter pieces it keeps can differ between CPUs.
+    vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=2, sublinear_tf=True)
+    svd = TruncatedSVD(n_components=200, random_state=SEED)
+    svd.fit(vectorizer.fit_transform(texts))
     train_rows = feature_matrix(vectorizer, svd, texts, train, lists)
-    model.fit(train_rows, intents)
-    result = {"train": intent_scores(intents, list(model.predict(train_rows)))}
+    test_rows = {}
     for name in SCORED:
-        test_texts, truth = texts_and_intents(sets[name])
-        guesses = model.predict(feature_matrix(vectorizer, svd, test_texts, sets[name], lists))
-        result[name] = intent_scores(truth, list(guesses))
+        test_texts = texts_and_intents(sets[name])[0]
+        test_rows[name] = feature_matrix(vectorizer, svd, test_texts, sets[name], lists)
+
+    result = {}
+    by_seed = {}
+    for seed in LIGHTGBM_SEEDS:
+        model = new_lightgbm(seed)
+        model.fit(train_rows, intents)
+        scores = {"train": intent_scores(intents, list(model.predict(train_rows)))}
+        for name in SCORED:
+            truth = texts_and_intents(sets[name])[1]
+            scores[name] = intent_scores(truth, list(model.predict(test_rows[name])))
+        by_seed[str(seed)] = {"train": scores["train"]["accuracy"],
+                              "hinglish": scores["hinglish_paired_test"]["accuracy"]}  # fmt: skip
+        print(f"    lightgbm seed {seed}: {by_seed[str(seed)]}", flush=True)
+        if scores["train"]["accuracy"] < MIN_TRAIN_ACCURACY:
+            raise SystemExit(f"LightGBM (seed {seed}) collapsed: {pct(scores['train']['accuracy'])}% on its own "
+                             f"training data (CPU: {cpu_name()}) - not publishing it")
+        if seed == SEED:
+            result = scores
+    result["by_seed"] = by_seed
     return result
 
 
@@ -326,6 +370,9 @@ def run():
                  f"{pct(nested['nested'])} (fold-to-fold spread {pct(nested['nested_fold_sd'])}) |")
     lines.append(f"\nGap leaky minus honest: {100 * gap:+.1f} points. The big model avoids this the same "
                  "way: Optuna only ever sees the dev sets, and the test sets are scored once at the end.")
+    lines.append("\nLightGBM with 3 seeds (it must learn its own training data with every seed): "
+                 + json.dumps(results["lightgbm fixed"]["by_seed"]))
+    lines.append(f"\nCPU of this run: {cpu_name()}. The TF-IDF rows can move by about 0.3 between CPU types.")
     lines.append(f"\nSeconds per model: {timings}")
 
     report = "\n".join(lines)
@@ -338,7 +385,8 @@ def run():
         notice(f"Baseline {key}", f"intent acc: Devanagari paired {pct(scores['devanagari_paired_test']['accuracy'])}"
                                   f" | Hinglish paired {pct(scores['hinglish_paired_test']['accuracy'])}")
     notice("LightGBM on its own training data", f"intent acc {pct(results['lightgbm fixed']['train']['accuracy'])}"
-                                                " (near 100 = it learned; near 2 = it guesses one intent)")
+                                                f" | 3 seeds: {json.dumps(results['lightgbm fixed']['by_seed'])}"
+                                                f" | CPU: {cpu_name()}")
     for key in ["crf plain", "crf fixed"]:
         scores = results[key]
         notice(f"Baseline {key}", f"slot F1: Devanagari paired {pct(scores['devanagari_paired_test']['slot_f1'])}"

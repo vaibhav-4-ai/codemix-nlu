@@ -12,4 +12,8 @@ python -m cmx calibrate             # ~3 min: ECE per CMI band, ask-instead-of-a
 python -m cmx export                # ~5 min: int8 ONNX (downloads the 712 MB model)
 python -m cmx transfer              # ~5 min: Google's Hinglish-TOP
 
+for stage in evaluate calibrate baselines export transfer; do
+  python scripts/check_expected.py "$stage"   # your numbers vs expected_results.json
+done
+
 echo "done - reports are in artifacts/*/"

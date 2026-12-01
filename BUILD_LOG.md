@@ -33,9 +33,12 @@ has the results.
 
 ## Things that went wrong, and what I changed
 
-- **The LightGBM baseline first scored 1.8%**, which means it guessed one intent every time. Trees split badly on
-  3,000 sparse TF-IDF columns; compressing them to 200 dense SVD columns fixed it (98% on its own training data).
-  It now also reports its training accuracy, so a broken run is obvious.
+- **The LightGBM baseline collapsed, and my first fix was wrong.** It first scored 1.8% (guessing one intent). I
+  blamed 3,000 sparse columns, compressed them to 200, saw 98% on its own training data and called it fixed. It
+  wasn't: on Nov 20 and again on Dec 1 it collapsed to the same 5.4% on some CI runs, and on the same commit
+  another run got 98.4%. It was numerically unstable and depended on the machine. CI printed the 5.4% but nothing
+  failed, so the broken report was published. Now the model has two brakes, must learn with 3 seeds, a collapse
+  stops the run, and `scripts/check_expected.py` compares every key number with the README before any upload.
 - **Per-channel int8 quantization broke the model** (Hinglish accuracy 1.6%) and CI uploaded it before I noticed.
   I reverted it and added a gate: the export fails, and nothing is uploaded, if int8 loses more than 10 points.
 - **The live page first answered "calendar_query" for everything**, while the same model scored 83% in CI.
