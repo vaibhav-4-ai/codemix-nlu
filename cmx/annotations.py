@@ -91,6 +91,24 @@ def read_review():
     return reviewed, changed
 
 
+PAIR_MARKS = ANNOTATION / "pair_differences.tsv"
+
+
+def read_pair_marks():
+    """{id: mark} for the test pairs whose Devanagari and Hinglish differ in content.
+
+    value    a name, place, number, date or other detail means something different
+    meaning  same details, but information was added or removed, or the request changed
+    Marked by one AI pass over all 560 pairs, with no predictions shown next to them (it had seen a few dozen
+    error examples in the reports before). Not a human review, and some calls are borderline.
+    """
+    marks = {}
+    for line in PAIR_MARKS.read_text(encoding="utf-8").splitlines()[1:]:
+        parts = line.split("\t")
+        marks[parts[0]] = parts[1]
+    return marks
+
+
 def build():
     drafts = read_drafts()
     for row in read_jsonl(ANNOTATION / "seed_50_hinglish.jsonl"):

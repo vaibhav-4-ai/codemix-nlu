@@ -11,6 +11,7 @@ from pathlib import Path
 
 from huggingface_hub import HfApi
 
+from cmx.annotations import PAIR_MARKS
 from cmx.data import load
 from cmx.examples import read_jsonl
 from cmx.features import band, build_word_lists, sentence_features
@@ -52,6 +53,8 @@ https://github.com/vaibhav-4-ai/codemix-nlu
 - **Drafted by an AI model (Claude, Anthropic)**, in an informal WhatsApp style, one sentence at a time
   from the Hindi and English originals. Names, places and other slot values sometimes differ between the
   forms (one Hindi row says India where its Hinglish says japan); the intent and slot types never change.
+  In the test split, 28 pairs differ in a value and 31 have information added, removed or changed: they are
+  listed in `pair_differences.tsv` (marked by one AI pass, not by a person).
 - **Automatic check on every row:** the Hinglish must carry exactly the same slot types as the Hindi
   original, and brackets must balance. All {n_total} rows pass.
 - **Second check on a random 100 (fixed seed 13): done by a second AI pass, not by a person.**
@@ -131,6 +134,7 @@ def main():
     (OUT / "README.md").write_text(card, encoding="utf-8")
     (OUT / "review_100.tsv").write_text((ANNOTATION / "review_100.tsv").read_text(encoding="utf-8"),
                                         encoding="utf-8")
+    (OUT / "pair_differences.tsv").write_text(PAIR_MARKS.read_text(encoding="utf-8"), encoding="utf-8")
     print(f"built {counts} in {OUT}")
 
     if not os.environ.get("HF_TOKEN"):

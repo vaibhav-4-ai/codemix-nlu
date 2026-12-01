@@ -11,7 +11,8 @@ Kaggle trained 6 models x 3 seeds and uploaded every prediction to Hugging Face
     6. curves     training loss and Hinglish dev accuracy per epoch
     7. spelling   Hinglish accuracy by how many words are spelled in a way training never showed
     8. rare slots slot F1 for slot types that are rare / medium / common in training
-    9. errors     real sentences the model gets wrong, written to errors.md
+    9. pairs      the drop again, without the pairs whose content differs between the two forms
+   10. errors     real sentences the model gets wrong, written to errors.md
 
 "Paired": every comparison uses the SAME sentences, so each resample picks one set of sentence
 ids and uses it for every model and both scripts. The ranges for differences come out narrower
@@ -23,6 +24,7 @@ import json
 import random
 from pathlib import Path
 
+from cmx.annotations import read_pair_marks
 from cmx.charts import COLOURS, MUTED, new_chart, new_pair, save_chart
 from cmx.data import load
 from cmx.examples import test_sets, training_examples
@@ -590,6 +592,52 @@ def by_rarity(models, tables, ids, train_counts, lines, results):
                                                          f"common-type {pct(common['slot_f1'])}")
 
 
+def pair_groups(ids, marks):
+    """The sentence ids to score: all pairs, without changed values, and only the same-content pairs."""
+    no_value = []
+    same = []
+    for i in ids:
+        mark = marks.get(i, "")
+        if mark != "value":
+            no_value.append(i)
+        if mark == "":
+            same.append(i)
+    return [("all pairs", ids), ("without changed values", no_value), ("same content only", same)]
+
+
+def pair_check(models, tables, keys, ids, boot, marks, lines, results):
+    """Does the drop come from pairs that don't say the same thing? Score it again without them."""
+    counts = {"value": 0, "meaning": 0}
+    for i in ids:
+        if i in marks:
+            counts[marks[i]] += 1
+    lines.append("## 9. Are the pairs the same request?\n")
+    lines.append(f"Of the {len(ids)} scored pairs, {counts['value']} differ in a name, place, number or other value, "
+                 f"and {counts['meaning']} have information added, removed or changed "
+                 "(`data/annotation/pair_differences.tsv`). Marked by one AI pass with no predictions shown next to "
+                 "the pairs, not by a person; some calls are borderline.\n")
+    lines.append("| model | pairs | sentences | Devanagari intent | Hinglish intent | drop, intent | drop, slot F1 |")
+    lines.append("|---|---|---|---|---|---|---|")
+    results["pair_check"] = {"marked": counts}
+    for g, (group_name, group_ids) in enumerate(pair_groups(ids, marks)):
+        group_boot = boot
+        if g > 0:
+            group_boot = bootstrap(tables, keys, group_ids, SEED + 40 + g)
+        for recipe, backbone in models:
+            name = model_name(recipe, backbone)
+            dev_key = f"{name}|devanagari_paired_test"
+            hin_key = f"{name}|hinglish_paired_test"
+            d = difference(group_boot, dev_key, hin_key)
+            d["n"] = len(group_ids)
+            d["devanagari"] = group_boot[dev_key]["point"][0]
+            d["hinglish"] = group_boot[hin_key]["point"][0]
+            results["pair_check"][f"{name}|{group_name}"] = d
+            lines.append(f"| {name} | {group_name} | {len(group_ids)} | {pct(d['devanagari'])} | "
+                         f"{pct(d['hinglish'])} | {with_range(d['intent'], d['intent_95'])} | "
+                         f"{with_range(d['slot_f1'], d['slot_f1_95'])} |")
+    lines.append("")
+
+
 def errors(tables, bands, ids):
     """Real sentences: what goes wrong, written for a person to read."""
     plain = model_name("plain", MAIN)
@@ -746,6 +794,7 @@ def run():
     curves(models, lines)
     by_spelling(models, tables, ids, unfamiliar, lines, results)
     by_rarity(models, tables, ids, train_counts, lines, results)
+    pair_check(models, tables, keys, ids, boot, read_pair_marks(), lines, results)
 
     report = "\n".join(lines) + "\n"
     print(report)

@@ -47,7 +47,8 @@ The live model (2026-12-01) gets the intent right (99.6%) but not every slot: `t
 - **Paired Hinglish set (new):** 560 test + 392 dev requests, up to 10 / 7 per intent, each rewritten in
   romanized, code-mixed Hinglish with **the same intent and slot types**. The script, the word choice and the mixing
   change, and in some rows a name or other slot value too (one Hindi row says *भारत*, its Hinglish says *japan*),
-  because the drafts were made from both the Hindi and the English. The drop measures all of that together.
+  because the drafts were made from both the Hindi and the English. Leaving those rows out doesn't shrink the drop
+  ([section 10](#10-are-the-pairs-really-the-same-request)).
   - **How it was made:** drafted by an AI model (Claude) in an informal WhatsApp style. Every row passes an
     automatic check (same slot types as the Hindi original). A random 100 got a second check, **also by an AI
     pass, not a person**: 4 of 100 were corrected. It has not been reviewed line by line by a native speaker,
@@ -294,14 +295,34 @@ slot F1 below the medium types, and 0.30 lower PR-AUC on the full Hindi test. On
 test, so their ranges are wide; the PR-AUC on 2,974 sentences confirms the gap. Weighting rare tags in the loss
 was tried during tuning (see Model and training) and wasn't chosen.
 
+### 10. Are the pairs really the same request?
+
+Not all of them. All 560 pairs were read and the ones that differ in content were marked: 28 in a name, place,
+number or other value (*आगरा* → *chicago*), and 31 where information was added, removed or changed (*सुबह आठ बजे*,
+8 in the morning → *8 baje*, 8 o'clock). The list is in
+[`pair_differences.tsv`](https://github.com/vaibhav-4-ai/codemix-nlu/blob/main/data/annotation/pair_differences.tsv).
+**Marked by one AI pass, not by a person**: no predictions were shown next to the pairs, but the AI had seen a few
+dozen error examples in the reports before, and some calls are borderline.
+
+| pairs scored | plain: drop in intent | plain: drop in slot F1 | fixed: drop in intent |
+|---|---|---|---|
+| all (557) | 33.7 (29.9 to 37.5) | 18.1 (14.5 to 21.9) | −0.4 (−2.8 to 2.0) |
+| without the changed values (531) | 34.1 (30.4 to 38.0) | 19.6 (15.8 to 23.4) | −0.3 (−2.8 to 2.3) |
+| same content only (500) | **34.1** (30.4 to 37.9) | 20.5 (16.7 to 24.3) | 0.5 (−1.9 to 2.9) |
+
+So the changed pairs don't explain the drop. Without them the intent drop is slightly larger for all six models, but
+the changes are well inside the ranges, so the safe reading is "no visible effect" ([report](https://huggingface.co/vaibhav-4-ai/codemix-nlu/blob/main/charts/evaluate/results.md),
+section 9; computed in CI).
+
 ## Limitations
 
 - The paired Hinglish is **AI-drafted and AI-checked**, not written by many real users. On Hinglish-TOP
   (human-written) the served model scores 85.3, close to 85.4 on the same intents here (130 requests), but slang, typos and heavy abbreviation ("kl", "krna") are under-represented.
 - The CMI tagger is a word-list tagger: short words like "to" / "me" are ambiguous, and unknown words default to
   Hindi.
-- **In some pairs a name or slot value differs** between the Devanagari and the Hinglish (see Data), so not every
-  point of the drop is script and mixing alone. Those rows haven't been counted or scored separately.
+- **59 of the 560 pairs differ in content**: a name or other value (28), or information added, removed or changed
+  (31). Without them the plain model's drop is 34.1 instead of 33.7
+  ([section 10](#10-are-the-pairs-really-the-same-request)). One AI pass marked them, not a person.
 - **The plain baseline wasn't tuned on its own.** Every recipe uses the settings Optuna chose for the fixed recipe
   (partly on the Hinglish dev set) and 6 epochs, so plain, with a third of the sentences, gets a third of the
   training steps. A separately tuned plain model might lose a little less.

@@ -1,0 +1,60 @@
+id	mark	hindi	hinglish
+1715	value	वॉल्यूम को [change_amount : पचास प्रतिशत तक] कम करे	volume [change_amount : 50 percent] kam karo
+8165	value	पहले ही दोपहर के [time : एक बजकर तीस मिनट] हो चुके हैं आपकी एक [event_name : मीटिंग] हैं [time : दस मिनट] में	dopahar ke [time : 12:30] ho gaye hain aapki [time : 10 min] me ek [event_name : meeting] hai
+9137	value	लंच और डिनर के बीच [business_name : देवा मिसठान भंडार] किस समय बंद होता है	[business_name : italian cafe] lunch aur dinner ke beech kitne baje band hota hai
+8107	value	[person : रोहन] के लिए [event_name : जन्मदिन] का कार्यक्रम निर्धारित करें	[person : martin] ke liye [event_name : birthday] event set karo
+9054	value	event [date : मंगलवार] को [event_name : राम] याद दिलाना	[date : tuesday] ko [event_name : mona] ka event reminder
+9153	value	[date : शनिवार] को [event_name : मीरा के साथ रात का भोजन] मेरे कैलेंडर में डालो	please [date : saturday] ko calendar me [event_name : mary ke saath dinner] add karo
+8825	value	मुझे अगले [date : शुक्रवार] को [person : विजय] के साथ मेरी [event_name : मुलाकात] का रिमाइंडर भेजें	next [date : friday] [person : tom] ke saath meri [event_name : meeting] ka reminder bhejna
+8948	value	[person : राहुल] के साथ [event_name : मुलाकात] के लिए आयोजन जोड़ें	[person : james] ke saath [event_name : meeting] ka event add karo
+10049	value	मुझे बताओ कि एक गरीब लड़के के लिए [food_type : तवा रोटी कैसे] बनाया जाता है	[food_type : poor boy sandwich] kaise banate hai batao
+10100	value	क्या आप [food_type : रस वाली सब्जी] की विधि जानते हैं	[food_type : risotto] ki recipe pata hai kya
+9976	value	अरे रोबोट मुझे [food_type : गुलाब जामुन] के लिए सामग्री की एक सूची दें	hey robot [food_type : welsh rarebit] ke ingredients ki list do
+9955	value	मुझे [food_type : भुना हुआ मुर्गा] पर एक [media_type : वीडियो] दिखाओ	[food_type : fried chicken] banane ka [media_type : video] dikhao
+10107	value	मुझे [food_type : पुलाव] की विधि की ज़रूरत है	mujhe [food_type : veg pulao] ki recipe chahiye
+10048	value	मैं [food_type : भारतीय जलेबी] कैसे बनाता हूं	[food_type : turkey] kaise banate hai
+2309	value	[time_zone : इंडियन] [time : मानक समय में सुबह] के सात बज रहे हैं	[time_zone : pacific] standard time me [time : subah 7 baje] hai
+1191	value	अगर [place_name : इलाहबाद] में [time : सूर्योदय] है तो [place_name : वाराणसी] में कितने बजे हैं	agar [place_name : stockholm] me [time : sunrise] hai to [place_name : okinawa] me kya time hoga
+5523	value	[time : साढ़े आठ] को [time_zone : बी बी सी चार] से [time_zone : जी एम टी साढ़े पांच] में बदलें	[time : 8:30] ko [time_zone : gtm 4] se [time_zone : gmt 5:30] me convert karo
+944	value	यहाँ और [place_name : भारत] के बीच समय का अंतर क्या है	yaha aur [place_name : japan] ke time me kitna fark hai
+5497	value	[place_name : मध्य प्रदेश] और [place_name : हिमाचल प्रदेश] के बीच समय का अंतर क्या है	[place_name : california] aur [place_name : new york] ke time me kitna difference hai
+5204	value	[time : सुबह आठ बजे] [place_name : दिल्ली] समय को [place_name : मुंबई] समय में बदलें	[place_name : manila] ka [time : subah 8 baje] [place_name : new york] time me convert karo
+50	value	olly मुझे [time_zone : जी. एम. टी.] में समय बताओ	olly [time_zone : gmt plus 5] me time batao
+5332	value	[place_name : दिल्ली] और [place_name : मुंबई] के बीच का समय	[place_name : us] aur [place_name : canada] ke beech time
+4580	value	[place_name : आगरा] में समय क्या है	[place_name : chicago] me kitne baje hai
+5774	value	[place_name : मुंबई] में वर्तमान समय	[place_name : cpt] me abhi kya time hai
+3995	value	olly [date : सप्ताह का कौन सा दिन] [event_name : रविवार] है	olly [event_name : halloween] [date : hafte ke kis din] hai
+16846	value	कृपया [email_address : johndoe at yahoo dot com] पर मेरे संपर्कों में [person : जदिश मिश्रा] के लिए एक ईमेल जोड़ें	please mere contacts me [person : jagdish mishra] ka email [email_address : jagdish at yahoo dot com] add kar do
+4896	value	[house_place : भूमि के ऊपर] लाइट कम करें	[house_place : upar wali] lights kam karo
+4201	value	[device_type : सिसका] सॉकेट चालू करो	[device_type : cisco] socket chalu karo
+4145	meaning	[date : आज] मैं कौन से अलार्म लगाऊंगा	[date : aaj] ke liye maine kaun kaun se alarm lagaye hai
+2957	meaning	क्या क्या [time : सुबह दस बजे] का अलार्म है का अलार्म है	kya [time : 10 baje] ka koi alarm hai
+5974	meaning	[timeofday : दोपहर] में [event_name : टैबलेट] रखने के लिए अलार्म सेट करें	maine [timeofday : dopahar] me [event_name : tablets lene] ka alarm lagaya tha kya
+560	meaning	[time : सुबह आठ बजे] का अलार्म बंद करें	[time : 8 baje] ka alarm band karo
+1675	meaning	[date : मंगलवार] [time : सुबह नौ बजे] का अलार्म हटा दें	[date : tuesday] ka [time : 9 baje] wala alarm hata do
+1982	meaning	[time : साढ़े छह बजे] अलार्म लगाओ	[time : saade 6 baje subah] ka alarm laga do
+5043	meaning	[time : बारह बजे] के लिए मेरा अलार्म लगाओ	alarm [time : dopahar 12 baje] ka laga do
+612	meaning	कृपया अगले [date : शनिवार] [time : सुबह आठ बजे] [alarm_type : जागो] अलार्म बजाएं	plz next [date : saturday] [time : 8 baje] [alarm_type : wake up] alarm baja dena
+4654	meaning	साढ़े [time : छह बजे] का अलार्म लगाओ	[time : 6:30 am] ka alarm set kro
+4081	meaning	जब मैं [date : कल] घर जा रहा होता हूँ तो मैं अलार्म सेट करना चाहता हूँ ताकि याद रहे कि [event_name : दुकान पर रुकना और भोजन प्राप्त करना है]	[date : kal] jab main ghar drive kar raha hu tab alarm laga dena taki yaad rahe [event_name : store pe ruk ke khana lena hai]
+5823	meaning	[change_amount : बीस प्रतिशत] काम करो	volume [change_amount : 20 percent] kam karo
+3486	meaning	कृपया आवाज़ कम करें	thoda dheere bolo please
+4702	meaning	मेरे स्पीकर्स को google पे ऑन कर दो	google mere speakers on karo
+608	meaning	बंद करने के बाद	baad me unmute kar dena
+8781	meaning	क्या मैं [time : चार पी.एम.] पर खाली हूं	kya main [time : 4 baje] free hu
+8782	meaning	[timeofday : इस दोपहर] मैंने एक [event_name : बैठक] रखी है	[timeofday : aaj dopahar] meri koi [event_name : meeting] hai kya
+7902	meaning	मेरी [person : john] के साथ [event_name : meeting] set करो [date : कल] [time : दोपहर दो बजे]	[date : kal] [time : 2 baje] mere aur [person : john] ke beech [event_name : meeting] set karo
+16911	meaning	कृपया मेरा नया ईमेल पता संपर्क को दें	please mera naya email address contact me daal do
+6438	meaning	[date : आज] मैंने अपने फोन की पूरी खोज की और वह नहीं मिला	[date : aaj] maine pura ghar chaan mara phone ke liye par mila hi nahi
+5047	meaning	alexa कृपया [house_place : घर] में बत्तियाँ बंद कर दें	alexa please [house_place : ghar] ki lights dim kar do
+1786	meaning	[house_place : मास्टर] के [house_place : बेडरूम] को बंद कर दो	[house_place : master] [house_place : bedroom] ki light band kar do
+4809	meaning	याद रखें कि मैं इस गीत के बारे में कैसे गिर गया	yaad rakhna ki is gaane ke baare me mujhe kaisa laga
+2531	meaning	एलेक्सा एक के बाद एक [music_genre : रैप] और [music_genre : रॉक] का एक मील का गाना बजाती है	alexa ek ke baad ek [music_genre : rap] aur [music_genre : rock] ke gaane mix karke bajao
+14029	meaning	[currency_name : भारतीय रुपया] और [currency_name : यूरो] विनिमय दर क्या है	[currency_name : rupee] aur [currency_name : euro] ka exchange rate kya hai
+14530	meaning	मुझे सूचित करें जब [currency_name : भारतीय रुपया] से [currency_name : यू एस डी] दर जैसा कि मुझे उम्मीद थी	mujhe batana jab [currency_name : rupee] se [currency_name : usd] ka rate mere hisaab se ho jaye
+13252	meaning	[person : विक्रम सेठ] का पहला नवंबर क्या था	[person : vikram seth] ka pehla novel kaun sa tha
+15731	meaning	ओली ने एक संदेश [media_type : ट्वीट] किया [business_name : ए.टी.एंड.टी] और उन्हें बताओ कि मेरी सेवा खराब है	olly ek message [media_type : tweet] karo [business_name : at&t] ko aur bolo meri service kharab hai
+4544	meaning	सीज़निमग अलटन द फ्राई और पेय के रूप में [drink_type : स्प्राइट] के साथ बारह पीस [food_type : पालक पनीर] कॉम्बो ऑर्डर करें	seasoning wale fries aur drink me [drink_type : sprite] ke saath 12 piece [food_type : palak paneer] combo order karo
+4461	meaning	क्या [business_name : फोंग] केवल भोजन करते हैं	kya [business_name : fong] me sirf baith ke khana milta hai
+967	meaning	क्या मुझे [business_name : हल्दीराम] चेंज से [order_type : टेक-आउट] मिल सकता है	kya mujhe [business_name : haldiram] se [order_type : take-out] mil sakta hai
+3021	meaning	उपलब्ध [business_name : louies] को बाहर निकालें	available [business_name : louies] se order nikalo

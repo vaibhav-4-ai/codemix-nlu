@@ -15,7 +15,8 @@ has the results.
   Devanagari tokens, so it can't read the Devanagari training data. MuRIL was trained as the comparison.
 - **Paired test set, not a separate Hinglish dataset:** every Hinglish sentence keeps the exact labels of a MASSIVE
   Hindi sentence, so a difference in accuracy comes from how the request is written: script, word choice and mixing,
-  and in some rows a changed name or slot value (see the README's limitations).
+  and in 59 of 560 rows changed content (marked by one AI pass). Without those rows the drop is 34.1 instead of
+  33.7.
 - **Who wrote the Hinglish:** an AI model (Claude) drafted all 952 sentences; I chose this to finish in time. Every
   row is checked automatically (same slot types as the Hindi), and a random 100 were checked again, also by AI
   (4 corrected). Because it is not human-written, I added a transfer test on Google's human-written Hinglish-TOP;
@@ -45,6 +46,9 @@ has the results.
 - **4 of the 100 checked sentences were wrong** (a wrong time, a slot on the wrong word, two garbled word orders).
   They were fixed after training, so the results script leaves those sentences out instead of comparing old
   predictions with new answers.
+- **I claimed that only the writing changes between the two forms.** Reading all 560 pairs showed that 28 differ in
+  a name or value and 31 have information added, removed or changed. The wording is corrected, the list is
+  published, and `cmx evaluate` scores the drop again without them.
 - **Ruff's default rule set is large** (407 rules); CI now prints lint errors as annotations so they can be read
   without the full log.
 

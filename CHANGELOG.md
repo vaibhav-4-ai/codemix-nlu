@@ -3,6 +3,14 @@
 Versions follow [semantic versioning](https://semver.org): a new MAJOR number would mean a change that breaks
 existing use.
 
+## 1.1.1 (2026-12-01)
+
+- No change to the commands or their results.
+- New check in `cmx evaluate`: the drop without the 59 test pairs whose content differs between the Devanagari and
+  the Hinglish (34.1 instead of 33.7). The list is `data/annotation/pair_differences.tsv`.
+- Corrected wording in the README and the cards: the no-English band is not fully fixed, the Hinglish-TOP
+  comparison, the "ask instead of act" cut-off, and "only the writing changes".
+
 ## 1.1.0 (2026-11-20)
 
 - **Benchmark tool:** `codemix-nlu benchmark-inputs`, `benchmark` and `predict-file` score any model on the 560

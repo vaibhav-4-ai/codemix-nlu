@@ -57,8 +57,8 @@ To benchmark another model on the paired set the same way: `pip install codemix-
 - The paired Hinglish test set was drafted by an AI model and checked automatically and by a second AI pass (4 of
   100 corrected), not by a native speaker. The Hinglish-TOP result is the check on real writers.
 - On Hinglish with no English words the fixed model is still 10.5 points worse than in Devanagari (3.1 to 18.5).
-- In some pairs a name or slot value differs between the Devanagari and the Hinglish, and the plain baseline wasn't
-  tuned on its own, so read the 33.7-point drop with that in mind (details in the GitHub README).
+- 59 of the 560 pairs differ in content (marked by one AI pass). Without them the drop is 34.1 instead of 33.7.
+- The plain baseline wasn't tuned on its own, so a separately tuned one might lose a little less.
 - int8 costs about 3 intent points against the full model. The live page shows raw, uncalibrated confidence.
 - Slot types that are rare in training (19 of 55) are found much less often: slot PR-AUC 0.48 vs 0.78 for common
   types on the Hindi test.
