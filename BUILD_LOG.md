@@ -14,11 +14,13 @@ has the results.
 - **Backbone:** `l3cube-pune/hing-mbert`, not `hing-bert` as first planned: hing-bert's vocabulary has only 70
   Devanagari tokens, so it can't read the Devanagari training data. MuRIL was trained as the comparison.
 - **Paired test set, not a separate Hinglish dataset:** every Hinglish sentence keeps the exact labels of a MASSIVE
-  Hindi sentence, so a difference in accuracy can only come from the script and the mixing.
+  Hindi sentence, so a difference in accuracy comes from how the request is written: script, word choice and mixing,
+  and in some rows a changed name or slot value (see the README's limitations).
 - **Who wrote the Hinglish:** an AI model (Claude) drafted all 952 sentences; I chose this to finish in time. Every
   row is checked automatically (same slot types as the Hindi), and a random 100 were checked again, also by AI
   (4 corrected). Because it is not human-written, I added a transfer test on Google's human-written Hinglish-TOP;
-  the model scores 85.3% there against 85.4% on my set, so the AI-drafted set isn't flattering the model.
+  the served model scores 85.3% there. On the same intents in my set it scores 85.4%, but that is only 130 requests
+  (range 79.2–91.5); on all 560 it scores 83.2%. So there is no sign that my set flatters the model.
 - **One change at a time:** five training recipes, each adding one thing. `train.py` refuses a run that changes
   more than one setting from the main run.
 - **Tuning only on dev:** Optuna's score is the mean of intent accuracy and slot F1 on the Devanagari dev set and
@@ -49,10 +51,13 @@ has the results.
 ## Results I didn't expect
 
 - The hardest Hinglish has **no English words at all** (pure romanized Hindi), not the most mixed.
-- Romanized training data fixes that band; English training data fixes the heavily mixed bands.
+- Romanized training data helps that band most; English training data fixes the heavily mixed bands. After the
+  fix, the no-English band is still 10.5 points below Devanagari.
 - Spelling noise on top of the fix adds +1.0 point, not significant.
-- MuRIL matches HingBERT on intent but is 16 points worse on Hinglish slots.
-- A Devanagari-only model's "ask instead of act" cut-off leaks on Hinglish: tuned for 90% right, it gets 77.8%.
+- MuRIL matches hing-mbert on Devanagari intent, is 2.4 points behind on Hinglish intent, and 16 points worse on
+  Hinglish slots.
+- A Devanagari-trained model's "ask instead of act" cut-off leaks on Hinglish: tuned for 90% right on the two dev
+  sets (84% Devanagari), it gets 77.8%.
 - Adding the code-mixing index to deferral-curve's hand-off calibrator didn't help (0 of 3 seeds), because that
   bot isn't worse on mixed questions.
 

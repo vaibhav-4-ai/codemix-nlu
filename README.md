@@ -14,14 +14,15 @@ model on a 512 MB CPU server.
 | | |
 |---|---|
 | **The drop** | A hing-mbert model trained on Devanagari Hindi gets the intent right for **82.0%** of 557 test requests, but only **48.3%** of **the same requests** written in Hinglish: **−33.7 points** (95% range 29.9 to 37.5). |
-| **The fix** | Training on Devanagari + auto-romanized Hindi + English: Hinglish **85.8%**, Devanagari **85.4%**. The gap is gone (−0.4, range −2.8 to 2.0). |
+| **The fix** | Training on Devanagari + auto-romanized Hindi + English: Hinglish **85.8%**, Devanagari **85.4%**. Overall the gap is gone (−0.4, range −2.8 to 2.0); on Hinglish with no English words, 10.5 points remain (3.1 to 18.5). |
 | **Why both halves** | Romanized data fixes Hinglish with *no* English words; English data fixes *heavily* mixed Hinglish. Neither alone closes the gap ([the curve](#3-the-degradation-curve)). |
-| **On strangers' Hinglish** | On Google's human-written Hinglish-TOP (4,262 requests, different writers and topics), the served int8 model scores **85.3%**, matching its 85.4% on our own test set. |
+| **On strangers' Hinglish** | On Google's human-written Hinglish-TOP (4,262 requests, different writers and topics), the served int8 model scores **85.3%**. On the same intents in our own Hinglish test it scores 85.4% (only 130 requests, range 79.2–91.5); on all 560 of ours, 83.2%. |
 | **Honest confidence** | Temperature scaling cuts calibration error on Hinglish from 0.076 to 0.017; an "ask instead of act" cut-off answers 90% of Hinglish requests at 91% accuracy. |
 | **Served** | 712 MB → **178 MB** int8 ONNX. Live on a 512 MB, 0.1-CPU server: **442 MB** peak, **p95 147 ms**: **[deferral-curve.onrender.com/codemix](https://deferral-curve.onrender.com/codemix)** |
 
-Every number on this page is recomputed by CI on each push, from predictions saved on
-[Hugging Face](https://huggingface.co/vaibhav-4-ai/codemix-nlu). The paired test set is published as
+Every accuracy number on this page is recomputed by CI on each push, from predictions and models saved on
+[Hugging Face](https://huggingface.co/vaibhav-4-ai/codemix-nlu). Live timings and memory were measured by hand on the date given, and
+the GPU memory figures are estimates. The paired test set is published as
 [`vaibhav-4-ai/hinglish-massive-paired`](https://huggingface.co/datasets/vaibhav-4-ai/hinglish-massive-paired).
 
 ---
@@ -30,21 +31,27 @@ Every number on this page is recomputed by CI on each push, from predictions sav
 
 NLU turns a request into something an app can act on: an **intent** (60 kinds) and **slots** (the key details).
 
+The correct labels for one request:
+
 | Input | Intent | Slots |
 |---|---|---|
 | `kal subah 7 baje ka alarm laga do` | `alarm_set` | `date = kal`, `time = subah 7 baje` |
+
+The live model (2026-12-01) gets the intent right (99.6%) but not every slot: `timeofday = subah`,
+`time = 7 baje`, and it misses `date = kal`.
 
 ## Data
 
 - **[MASSIVE](https://github.com/alexa/massive)** (Amazon, CC BY 4.0): the same 16,521 requests in Hindi
   (`hi-IN`, Devanagari) and English (`en-US`), with identical labels. Train 11,514 / dev 2,033 / test 2,974.
 - **Paired Hinglish set (new):** 560 test + 392 dev requests, up to 10 / 7 per intent, each rewritten in
-  romanized, code-mixed Hinglish with **the same labels**. Only the writing changes, so any accuracy difference
-  is caused by the script and the mixing.
+  romanized, code-mixed Hinglish with **the same intent and slot types**. The script, the word choice and the mixing
+  change, and in some rows a name or other slot value too (one Hindi row says *भारत*, its Hinglish says *japan*),
+  because the drafts were made from both the Hindi and the English. The drop measures all of that together.
   - **How it was made:** drafted by an AI model (Claude) in an informal WhatsApp style. Every row passes an
     automatic check (same slot types as the Hindi original). A random 100 got a second check, **also by an AI
     pass, not a person**: 4 of 100 were corrected. It has not been reviewed line by line by a native speaker,
-    which is why the transfer test on Google's human-written Hinglish-TOP matters (it agrees).
+    which is why the transfer test on Google's human-written Hinglish-TOP matters.
 - **Data analysis** (`python -m cmx eda`): 60 intents, the largest 202× the smallest, so macro-F1 is reported too.
   55 slot types, 19 of them seen fewer than 50 times. 115 Hindi sentences appear in both MASSIVE's train and test
   splits; 23 of them are in the paired set, and dropping them changes the drop by 1.2 points (checked in CI).
@@ -55,7 +62,7 @@ NLU turns a request into something an app can act on: an **intent** (60 kinds) a
 Each word is tagged Hindi or English, using word lists built only from training data, and then:
 **CMI = 100 × (1 − biggest language / tagged words)**: 0 = one language, 50 = half and half.
 `kal subah 7 baje alarm set kar do` → 5 Hindi, 2 English → CMI 28.6. The test set splits into four bands: none
-(54), light 0–20 (92), medium 20–35 (222), heavy 35–50 (192). Mean CMI: Hinglish 28.1, English 8.8,
+(54), light 0–20 (91), medium 20–35 (223), heavy 35–50 (192). Mean CMI: Hinglish 28.1, English 8.8,
 auto-romanized Hindi 2.0 (the last two are a check on the tagger).
 
 ![CMI of the Hinglish test sentences](https://huggingface.co/vaibhav-4-ai/codemix-nlu/resolve/main/charts/eda/cmi.png)
@@ -138,10 +145,10 @@ Three sentences corrected after training are left out (557 scored).
 | Hinglish gain over plain: + English only | +33.1 (29.8 to 36.6) | +22.0 |
 | Hinglish gain over plain: + both (fixed) | **+37.5** (34.0 to 41.2) | +25.7 |
 | spelling noise on top of fixed | +1.0 (−0.3 to 2.3): not significant | +0.2 |
-| HingBERT − MuRIL on Hinglish (both fixed) | +2.4 (0.3 to 4.5) | **+16.0** (12.5 to 19.4) |
+| hing-mbert − MuRIL on Hinglish (both fixed) | +2.4 (0.3 to 4.5) | **+16.0** (12.5 to 19.4) |
 
-The fix also helps ordinary Devanagari (82.9 → 84.7 on the full Hindi test). MuRIL matches HingBERT on intent
-but is far worse on slots. Seed-to-seed spread on Hinglish intent is at most 4 points (plain) and under
+The fix also helps ordinary Devanagari (82.9 → 84.7 on the full Hindi test). MuRIL matches hing-mbert
+on Devanagari intent (−0.2, range −2.3 to 1.8), is 2.4 points behind on Hinglish intent, and is far worse on slots. Seed-to-seed spread on Hinglish intent is at most 4 points (plain) and under
 1.5 for the fixed model.
 
 ### 3. The degradation curve
@@ -157,7 +164,8 @@ but is far worse on slots. Seed-to-seed spread on Hinglish intent is at most 4 p
 
 **The hardest Hinglish has no English words at all**: pure romanized Hindi ("kal subah saat baje utha dena") gives
 the model nothing familiar. Romanized training data is what fixes that band, while English training data is
-what fixes the heavily mixed bands. That is why the fix needs both.
+what fixes the heavily mixed bands. That is why the fix needs both. The "none" band stays the weak spot: the
+fixed model gets 82.7 there in Devanagari and 72.2 in Hinglish, a 10.5-point gap (3.1 to 18.5).
 
 ### 4. Is the confidence honest?
 
@@ -173,8 +181,9 @@ Temperature scaling (one number T, fitted on the **dev** sets only) per CMI band
 
 **Ask instead of act:** pick the confidence cut-off on dev so that answered requests are 90% right, then apply it
 to test. The fixed model answers **89.8%** of Hinglish requests at **90.9%** accuracy. The plain model's cut-off,
-tuned the same way, answers only 33.6% of Hinglish requests, **and those are only 77.8% right**: a safety net
-tuned on Devanagari leaks on Hinglish. (Fitting T with the Hinglish dev set included gave the same T for the
+tuned the same way, answers only 33.6% of Hinglish requests, **and those are only 77.8% right**. The
+cut-off is chosen on both dev sets together (2,033 Devanagari + 392 Hinglish), so a safety net tuned mostly on
+Devanagari leaks on Hinglish. (Fitting T with the Hinglish dev set included gave the same T for the
 fixed model, 1.45.)
 
 ### 5. Simple models first
@@ -287,20 +296,29 @@ was tried during tuning (see Model and training) and wasn't chosen.
 
 ## Limitations
 
-- The paired Hinglish is **AI-drafted and AI-checked**, not written by many real users. Hinglish-TOP (human-written)
-  agrees with it (85.3 vs 85.4), but slang, typos and heavy abbreviation ("kl", "krna") are under-represented.
+- The paired Hinglish is **AI-drafted and AI-checked**, not written by many real users. On Hinglish-TOP
+  (human-written) the served model scores 85.3, close to 85.4 on the same intents here (130 requests), but slang, typos and heavy abbreviation ("kl", "krna") are under-represented.
 - The CMI tagger is a word-list tagger: short words like "to" / "me" are ambiguous, and unknown words default to
   Hindi.
-- The "none" band has only 54 sentences, so its ranges are wide.
+- **In some pairs a name or slot value differs** between the Devanagari and the Hinglish (see Data), so not every
+  point of the drop is script and mixing alone. Those rows haven't been counted or scored separately.
+- **The plain baseline wasn't tuned on its own.** Every recipe uses the settings Optuna chose for the fixed recipe
+  (partly on the Hinglish dev set) and 6 epochs, so plain, with a third of the sentences, gets a third of the
+  training steps. A separately tuned plain model might lose a little less.
+- The "none" band has only 54 sentences, so its ranges are wide. The fixed model is still 10.5 points worse there
+  than in Devanagari.
 - Slot types that are rare in training are found much less often (slot PR-AUC 0.48 vs 0.78 on the Hindi test).
 - Slot F1 on Hinglish-TOP is not reported: its slot labels are a different scheme.
-- The served model is one seed (13), int8; the tables use the full-size models.
+- The served model is one seed (13), int8; the tables use the full-size models. The live page shows raw confidence:
+  temperature scaling and the "ask instead of act" cut-off were measured on the full-size models and aren't applied
+  there.
 - **Change from the original plan:** HingBERT (`l3cube-pune/hing-bert`) has only 70 Devanagari tokens in its
   vocabulary and can't read the Devanagari training data, so hing-mbert is used.
 - **Planned but not done:**
   - Human annotation of the Hinglish with a second annotator and an agreement score (Cohen's κ).
   - A slice of real users' Hinglish requests from public sources, with a consent note.
   - The reverse transfer direction (train on Hinglish-TOP, test on this set).
+
 ## Prior work
 
 **The closest: Hinglish-TOP / CST5** (Agarwal et al., 2022, [arXiv 2211.07514](https://arxiv.org/abs/2211.07514)).

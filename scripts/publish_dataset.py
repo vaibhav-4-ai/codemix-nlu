@@ -50,8 +50,8 @@ https://github.com/vaibhav-4-ai/codemix-nlu
 ## How the Hinglish was made (please read)
 
 - **Drafted by an AI model (Claude, Anthropic)**, in an informal WhatsApp style, one sentence at a time
-  from the Hindi and English originals. Names and places were sometimes swapped for Indian ones
-  (e.g. "Logan" -> "Lagaan"); the intent and slot types never change.
+  from the Hindi and English originals. Names, places and other slot values sometimes differ between the
+  forms (one Hindi row says India where its Hinglish says japan); the intent and slot types never change.
 - **Automatic check on every row:** the Hinglish must carry exactly the same slot types as the Hindi
   original, and brackets must balance. All {n_total} rows pass.
 - **Second check on a random 100 (fixed seed 13): done by a second AI pass, not by a person.**
