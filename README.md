@@ -43,12 +43,11 @@ That leaves 2,167 train, 927 validation and 5,345 test requests.
 | 6 | DistilBERT, fine-tuned with a hand-written PyTorch loop | does a transformer do better? |
 | 7 | Results table | accuracy and macro-F1, English vs Hinglish, and the drop |
 | 8 | Mistakes, and your own sentence | what goes wrong, in real examples |
-| 9 | Put the models, the data and the live page on Hugging Face (off until switched on) | anyone can try or reuse them |
+| 9 | Put the models and the live page on Hugging Face (off until switched on) | anyone can try or reuse them |
 
 Each model is trained twice: on English only, then on English + Hinglish.
 
-**Trained models:** [huggingface.co/vaibhav-4-ai/codemix-nlu](https://huggingface.co/vaibhav-4-ai/codemix-nlu) ·
-**Cleaned, paired data:** [huggingface.co/datasets/vaibhav-4-ai/codemix-nlu](https://huggingface.co/datasets/vaibhav-4-ai/codemix-nlu)
+**Trained models:** [huggingface.co/vaibhav-4-ai/codemix-nlu](https://huggingface.co/vaibhav-4-ai/codemix-nlu)
 
 ## Run it
 

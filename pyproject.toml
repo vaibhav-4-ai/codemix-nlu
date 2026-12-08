@@ -14,7 +14,6 @@ dependencies = ["transformers", "torch"]
 [project.urls]
 Homepage = "https://github.com/vaibhav-4-ai/codemix-nlu"
 Models = "https://huggingface.co/vaibhav-4-ai/codemix-nlu"
-Dataset = "https://huggingface.co/datasets/vaibhav-4-ai/codemix-nlu"
 Demo = "https://huggingface.co/spaces/vaibhav-4-ai/codemix-nlu"
 
 [tool.setuptools]
