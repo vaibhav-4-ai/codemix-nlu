@@ -3,7 +3,7 @@
     from codemix_nlu import predict
     predict("mujhe 10 bajhe jaga dena")   # -> {"intent": ..., "score": ...}
 
-The first call downloads the model (about 540 MB) and keeps it in memory for the next calls.
+The first call downloads the model (several hundred MB) and keeps it in memory for the next calls.
 """
 
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, pipeline

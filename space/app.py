@@ -1,17 +1,18 @@
 """codemix-nlu live page: the same request, answered by a model trained on English and by one trained on
-English + Hinglish. Runs on a free Hugging Face Space; the models come from the codemix-nlu model repo."""
+English + Hinglish. Runs on a free Hugging Face Space (ZeroGPU); the models come from the codemix-nlu model repo."""
 
 import gradio as gr
+import spaces
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, pipeline
 
 REPO = "vaibhav-4-ai/codemix-nlu"
 
 
 def load(folder):
-    """One trained model from the Hugging Face model repo, ready to classify sentences."""
+    """One trained model from the Hugging Face model repo, ready to classify sentences on the GPU."""
     tokenizer = AutoTokenizer.from_pretrained(REPO, subfolder=folder)
     model = AutoModelForSequenceClassification.from_pretrained(REPO, subfolder=folder)
-    return pipeline("text-classification", model=model, tokenizer=tokenizer)
+    return pipeline("text-classification", model=model, tokenizer=tokenizer, device="cuda")
 
 
 english_only = load("english")
@@ -23,6 +24,7 @@ def describe(guess):
     return guess["label"] + "   (score " + str(round(100 * guess["score"])) + "%)"
 
 
+@spaces.GPU   # ZeroGPU lends this function a GPU only while it runs
 def answer(sentence):
     return describe(english_only(sentence)[0]), describe(english_hinglish(sentence)[0])
 
