@@ -1,6 +1,9 @@
-# codemix
+# codemix-nlu
 
 **Does a model trained on English requests understand the same requests typed in Hinglish?**
+
+**Try it live:** [huggingface.co/spaces/vaibhav-4-ai/codemix-nlu](https://huggingface.co/spaces/vaibhav-4-ai/codemix-nlu)
+(type a request, see both models answer; the free page may take a minute to wake up)
 
 People in India often type Hindi in English letters, mixed with English words. A voice assistant trained on English
 sees this:
@@ -40,7 +43,7 @@ That leaves 2,167 train, 927 validation and 5,345 test requests.
 | 6 | DistilBERT, fine-tuned with a hand-written PyTorch loop | does a transformer do better? |
 | 7 | Results table | accuracy and macro-F1, English vs Hinglish, and the drop |
 | 8 | Mistakes, and your own sentence | what goes wrong, in real examples |
-| 9 | Save to Hugging Face (off until switched on) | anyone can use the models and the cleaned data |
+| 9 | Put the models, the data and the live page on Hugging Face (off until switched on) | anyone can try or reuse them |
 
 Each model is trained twice: on English only, then on English + Hinglish.
 
@@ -53,9 +56,34 @@ Open `codemix.ipynb` in [Kaggle](https://www.kaggle.com) (free): **File → Impo
 T4** and **Internet: on**, then **Run all**. About 5 minutes. Everything it needs (pandas, scikit-learn, PyTorch,
 transformers, huggingface_hub) is already installed there. Step 9 sends nothing unless you switch it on.
 
+## Use the model in your own code
+
+```
+pip install codemix-nlu
+```
+
+```python
+from codemix_nlu import predict
+
+predict("mujhe 10 bajhe jaga dena")                        # model trained on English + Hinglish
+predict("mujhe 10 bajhe jaga dena", trained_on="english")  # model trained on English only
+```
+
+It returns the intent and the model's score. The first call downloads the model (about 540 MB).
+
+## Files
+
+| File | What it is |
+|---|---|
+| `codemix.ipynb` | the whole experiment, steps 1–9 |
+| `space/app.py` | the live page (Hugging Face Space) |
+| `codemix_nlu/__init__.py`, `pyproject.toml` | the `pip install` package |
+| `.github/workflows/publish.yml` | publishes the package to PyPI when a version tag like `v2.0.0` is pushed |
+
 ## Tools
 
-Python · pandas · scikit-learn · PyTorch · Hugging Face `transformers` · a free Kaggle GPU.
+Python · pandas · scikit-learn · PyTorch · Hugging Face `transformers` · Gradio · a free Kaggle GPU · Hugging Face
+(models, data, live page) · PyPI.
 
 ## Limits
 

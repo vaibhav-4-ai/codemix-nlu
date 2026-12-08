@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codemix-nlu"
+version = "2.0.0"
+description = "Intent of English and Hinglish voice-assistant requests (22 intents), from models trained on Google's Hinglish-TOP."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+dependencies = ["transformers", "torch"]
+
+[project.urls]
+Homepage = "https://github.com/vaibhav-4-ai/codemix-nlu"
+Models = "https://huggingface.co/vaibhav-4-ai/codemix-nlu"
+Dataset = "https://huggingface.co/datasets/vaibhav-4-ai/codemix-nlu"
+Demo = "https://huggingface.co/spaces/vaibhav-4-ai/codemix-nlu"
+
+[tool.setuptools]
+packages = ["codemix_nlu"]
