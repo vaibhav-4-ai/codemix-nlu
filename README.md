@@ -94,6 +94,17 @@ Python · pandas · scikit-learn · PyTorch · Hugging Face `transformers` · Gr
 - The labels come from the dataset. Some look questionable (a "weekly reminder" labelled as an alarm), and they
   were not changed.
 
+## Next steps (not done yet)
+
+- **Does reading Hinglish before training help?** Compare
+  [XLM-RoBERTa](https://huggingface.co/FacebookAI/xlm-roberta-base) with
+  [HingRoBERTa](https://huggingface.co/l3cube-pune/hing-roberta), which is the same model trained further on Hinglish
+  text. Because the two models are otherwise identical, any difference comes from that extra Hinglish reading. In the
+  notebook this is two more entries in step 6.
+- **More human-written data.** Hinglish-TOP is the only public, human-written Hinglish intent dataset with an English
+  version of every request that I could find (Hugging Face, Kaggle, papers). If a larger one appears, the same
+  notebook can test on it.
+
 ## Licence
 
 Code: Apache 2.0. Data: Hinglish-TOP, Apache 2.0, © Google.
