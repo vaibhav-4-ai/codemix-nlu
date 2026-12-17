@@ -54,7 +54,7 @@ transformer with the better Hinglish score on the validation set.
 ## Run it
 
 Open `codemix.ipynb` in [Kaggle](https://www.kaggle.com) (free): **File → Import Notebook**, set **Accelerator: GPU
-T4** and **Internet: on**, then **Run all**. About 30 minutes. Everything it needs (pandas, scikit-learn, PyTorch,
+T4** and **Internet: on**, then **Run all**. About 1 to 1.5 hours. Everything it needs (pandas, scikit-learn, PyTorch,
 transformers, huggingface_hub) is already installed there. Step 9 sends nothing unless you switch it on.
 
 ## Use the model in your own code
@@ -89,7 +89,8 @@ Python · pandas · scikit-learn · PyTorch · Hugging Face `transformers` · Gr
 ## Limits
 
 - 3 runs per transformer show how much luck moves the score, but 3 is still a small number.
-- Both transformers use the same training settings (3 epochs, learning rate 5e-5), not tuned for each one.
+- Both transformers use the same learning rate (5e-5), not tuned for each one. The number of epochs is chosen by
+  early stopping on the validation set (up to 10), because MuRIL learns much more slowly than DistilBERT.
 - The test set covers 22 intents in 8 assistant domains (alarms, weather, music, ...), not every kind of request.
 - The labels come from the dataset. Some look questionable (a "weekly reminder" labelled as an alarm), and they
   were not changed.
