@@ -34,7 +34,8 @@ page = gr.Interface(
     inputs=gr.Textbox(label="A request to a voice assistant, in English or Hinglish"),
     outputs=[gr.Textbox(label="Model trained on English only"),
              gr.Textbox(label="Model trained on English + Hinglish")],
-    examples=["wake me up at 10 o clock", "mujhe 10 bajhe jaga dena", "aaj baarish hogi kya"],
+    examples=["wake me up at 10 o clock", "subah 6 baje ka alarm laga do", "arijit singh ke gaane bajao",
+              "10 minute ka timer laga do", "aaj baarish hogi kya"],
     title="codemix-nlu",
     description="Does a model trained on English understand Hinglish? Type a request and compare the two models. "
                 "Code and results: https://github.com/vaibhav-4-ai/codemix-nlu",

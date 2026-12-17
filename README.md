@@ -3,7 +3,8 @@
 **Does a model trained on English requests understand the same requests typed in Hinglish?**
 
 **Try it live:** [huggingface.co/spaces/vaibhav-4-ai/codemix-nlu](https://huggingface.co/spaces/vaibhav-4-ai/codemix-nlu)
-(type a request, see both models answer; the free page may take a minute to wake up)
+(type a request, see both models answer; the free page may take a minute to wake up, and if it says
+"ZeroGPU quota exceeded", log in to Hugging Face for more free runs)
 
 People in India often type Hindi in English letters, mixed with English words. A voice assistant trained on English
 sees this:
@@ -18,7 +19,28 @@ written in English letters before training.
 
 ## Result
 
-*(filled in from the notebook's results table after the first full run)*
+Accuracy (%) on 5,345 test requests, each written in English and in Hinglish. Transformers: average of 3 runs.
+
+| Model | Trained on | English | Hinglish | Drop | Hinglish macro-F1 |
+|---|---|---|---|---|---|
+| Always guess the most common intent | – | 17.0 | 17.0 | 0.0 | 1.3 |
+| TF-IDF + logistic regression | English | 86.0 | 62.2 | 23.8 | 37.3 |
+| TF-IDF + logistic regression | English + Hinglish | 87.5 | 85.9 | 1.6 | 71.2 |
+| DistilBERT (multilingual) | English | 92.7 | 57.5 | 35.1 | 44.4 |
+| DistilBERT (multilingual) | English + Hinglish | 92.4 | 89.5 | 2.9 | 79.5 |
+| MuRIL | English | 84.1 | 71.6 | 12.4 | 42.5 |
+| MuRIL | English + Hinglish | **93.0** | **91.7** | **1.3** | **81.3** |
+
+What this shows:
+- **Trained on English only, every model loses a lot on Hinglish.** The best English model (DistilBERT, 92.7%)
+  falls to 57.5%.
+- **Adding Hinglish to training fixes most of it.** The drop shrinks from 12–35 points to 1–3 points, without hurting
+  English.
+- **MuRIL, which had seen Hindi in English letters before, drops the least** (12 points vs 35 for DistilBERT) and is
+  the best model overall. But trained on English only, it is weaker on English and on rare intents (English
+  macro-F1 52.6 vs 83.8), so it is not simply better at everything.
+- **Luck matters when the model never saw Hinglish:** DistilBERT trained on English scored between 50.9% and 61.3%
+  on Hinglish across 3 runs. With Hinglish in training, the 3 runs were within 1 point of each other.
 
 ## Data
 
@@ -47,7 +69,7 @@ That leaves 2,167 train, 927 validation and 5,345 test requests.
 | 9 | Put the models and the live page on Hugging Face (off until switched on) | anyone can try or reuse them |
 
 Each model is trained on English only, then on English + Hinglish. The live page and the package use the
-transformer with the better Hinglish score on the validation set.
+transformer with the better Hinglish score on the validation set (MuRIL).
 
 **Trained models:** [huggingface.co/vaibhav-4-ai/codemix-nlu](https://huggingface.co/vaibhav-4-ai/codemix-nlu)
 
@@ -66,8 +88,8 @@ pip install codemix-nlu
 ```python
 from codemix_nlu import predict
 
-predict("mujhe 10 bajhe jaga dena")                        # model trained on English + Hinglish
-predict("mujhe 10 bajhe jaga dena", trained_on="english")  # model trained on English only
+predict("arijit singh ke gaane bajao")                        # trained on English + Hinglish: PLAY_MUSIC, 99%
+predict("arijit singh ke gaane bajao", trained_on="english")  # trained on English only: PLAY_MUSIC, 19%
 ```
 
 It returns the intent and the model's score. The first call downloads the model (several hundred MB).

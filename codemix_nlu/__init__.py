@@ -1,7 +1,7 @@
 """Which intent is an English or Hinglish voice-assistant request? Uses the codemix-nlu models on Hugging Face.
 
     from codemix_nlu import predict
-    predict("mujhe 10 bajhe jaga dena")   # -> {"intent": ..., "score": ...}
+    predict("arijit singh ke gaane bajao")   # -> {"intent": "PLAY_MUSIC", "score": ...}
 
 The first call downloads the model (several hundred MB) and keeps it in memory for the next calls.
 """
