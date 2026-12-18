@@ -75,7 +75,9 @@ transformer with the better Hinglish score on the validation set (MuRIL).
 
 ## Run it
 
-Open `codemix.ipynb` in [Kaggle](https://www.kaggle.com) (free): **File → Import Notebook**, set **Accelerator: GPU
+**See the full run with all outputs:** [kaggle.com/code/vaibhav4ai/codemix-nlu](https://www.kaggle.com/code/vaibhav4ai/codemix-nlu)
+
+To run it yourself, open `codemix.ipynb` in [Kaggle](https://www.kaggle.com) (free): **File → Import Notebook**, set **Accelerator: GPU
 T4** and **Internet: on**, then **Run all**. About 1 to 1.5 hours. Everything it needs (pandas, scikit-learn, PyTorch,
 transformers, huggingface_hub) is already installed there. Step 9 sends nothing unless you switch it on.
 
